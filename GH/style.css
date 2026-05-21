@@ -1,0 +1,163 @@
+/* إعدادات البيئة العامة والخلفية الملكية مع صورة مخصصة */
+body {
+    margin: 0;
+    
+    /* دمج صورة الخلفية (ghadeer) مع تدرج داكن شفاف لحماية وضوح النصوص والدوائر */
+    background: 
+        radial-gradient(circle, rgba(22, 18, 36, 0.3) 0%, rgba(10, 8, 16, 0.3) 100%), 
+        url('ghadeer.jpg'); /* تم تعديل المسار ليتناسب مع صورتك */
+        
+    /* ضبط أبعاد الخلفية لتكون مرنة واحترافية على كامل الشاشة */
+    background-size: cover;       /* تجعل الصورة تغطي كامل الشاشة دون أن تتشوه */
+    background-position: center;  /* لتوسيط الصورة في المنتصف تماماً */
+    background-repeat: no-repeat; /* منع تكرار الصورة */
+    background-attachment: fixed; /* تثبيت الخلفية عند الحركة لإعطاء تأثير عمق ثلاثي الأبعاد */
+
+    color: #fff;
+    font-family: system-ui, -apple-system, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* حاوية المعرض الرئيسية المحدثة للتوزيع الجانبي */
+.gallery-container {
+    display: flex;
+    justify-content: space-between; /* دفع المجموعتين إلى الأطراف القصوى */
+    align-items: center;
+    width: 90%;             /* تأخذ معظم عرض الشاشة لتترك مسافة في المنتصف */
+    max-width: 1400px;      /* الحد الأقصى للعرض لضمان عدم تشتت العناصر على الشاشات الكبيرة جداً */
+    margin: 0 auto;
+    animation: fadeIn 1s ease-in-out forwards;
+}
+
+/* تنسيق المجموعات الجانبية */
+.side-group {
+    display: flex;
+    gap: 40px;             /* المسافة الفاصلة بين الدائرتين المتجاورتين في نفس الطرف */
+    align-items: center;
+}
+
+/* نكشة اختيارية: جعل الدوائر تترتب عمودياً بدلاً من أفقياً إذا رغبت بترك مساحة أكبر للرخام */
+/* إذا أردت أن تكون الدائرتان فوق بعضهما على اليمين وفوق بعضهما على اليسار، احذف التعليق عن السطر التالي: */
+/* .side-group { flex-direction: column; } */
+
+/* تصميم كرت الدائرة وهيكلها التفاعلي */
+.circle-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.circle-image {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    overflow: hidden; /* يمنع خروج الصورة عن الإطار الدائري */
+    border: 2px solid #f3be24;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.6);
+    transition: 0.3s ease;
+}
+
+.circle-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* يضمن احتواء الصورة بشكل متناسق دون تشويه */
+    transition: transform 0.3s ease;
+}
+
+.circle-card span {
+    margin-top: 12px;
+    font-size: 1.1rem;
+    color: #ccbcff;
+    letter-spacing: 0.5px;
+}
+
+/* تأثيرات التمرير (Hover) لتعزيز حس الفخامة */
+.circle-card:hover {
+    transform: translateY(-8px);
+}
+
+.circle-card:hover .circle-image {
+    box-shadow: 0 12px 25px rgba(243, 190, 36, 0.4);
+}
+
+.circle-card:hover img {
+    transform: scale(1.05); /* زووم خفيف جداً للصورة بالداخل */
+}
+
+/* نافذة الشرح المنبثقة الغامضة (Modal) */
+.popup-modal {
+    position: fixed;
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(6px); /* تأثير تغبيش العناصر الخلفية الفاخر */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+/* تظهر النافذة عند تفعيل هذا الكلاس بواسطة الـ JS */
+.popup-modal.open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.popup-content {
+    background: #1c182a;
+    border: 1px solid #f3be24;
+    padding: 35px;
+    border-radius: 16px;
+    text-align: center;
+    max-width: 420px;
+    width: 85%;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+}
+
+.popup-modal.open .popup-content {
+    transform: scale(1);
+}
+
+#modalTitle { 
+    color: #f3be24; 
+    margin-bottom: 15px; 
+    font-size: 1.6rem; 
+}
+
+#modalDesc { 
+    color: #e0e0e0; 
+    line-height: 1.6; 
+    font-size: 1.1rem; 
+}
+
+.close-btn {
+    background: transparent; 
+    border: none; 
+    color: #a0a0a0;
+    margin-top: 20px; 
+    cursor: pointer; 
+    font-size: 1rem;
+    transition: color 0.2s;
+}
+
+.close-btn:hover { 
+    color: #f3be24; 
+}
+
+/* أنميشن ظهور المعرض فور فتح الصفحة */
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
