@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ghadeer Al Masre</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="gallery-container">
+      <div class="side-group right-side">
+        <div
+          class="circle-card"
+          onclick="
+            openModal(
+              'الخيل العربي',
+              'سليل الصحراء الكحيل، وقصيدة الشموخ والأصالة النابضة بالخيلاء والكبرياء.',
+            )
+          "
+        >
+          <div class="circle-image">
+            <img src="horse.jpg" alt="خيل" />
+          </div>
+          <span>الخيل العربي</span>
+        </div>
+
+        <div
+          class="circle-card"
+          onclick="
+            openModal(
+              'زهرة الأقحوان',
+              'أنشودة النقاء الأبيض العذب، ونبض السلام الذي يفيض برقة البدايات المتجددة.',
+            )
+          "
+        >
+          <div class="circle-image">
+            <img src="daisy.jpg" alt="أقحوان" />
+          </div>
+          <span>زهرة الأقحوان</span>
+        </div>
+      </div>
+
+      <div class="side-group left-side">
+        <div
+          class="circle-card"
+          onclick="
+            openModal(
+              'اللون البنفسجي',
+              'هالة الغموض الملكي الرفيع، ولغة الأناقة الساحرة التي تأسر الحواس بوقارها الفاخر.',
+            )
+          "
+        >
+          <div class="circle-image">
+            <img src="violet.jpg" alt="بنفسجي" />
+          </div>
+          <span>سحر البنفسج</span>
+        </div>
+
+        <div
+          class="circle-card"
+          onclick="
+            openModal(
+              'النقاب (الهيبة والوقار)',
+              'بهاء الحشمة الملكية الصامتة، وحضورٌ بليغٌ يصون مهابة الجمال وعمق الهوية الراقية.',
+            )
+          "
+        >
+          <div class="circle-image">
+            <img src="veiled.jpg" alt="منتقبة" />
+          </div>
+          <span>الهيبة والوقار</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="popup-modal" id="popupBox" onclick="closeModal()">
+      <div class="popup-content" onclick="event.stopPropagation()">
+        <h2 id="modalTitle">العنوان</h2>
+        <p id="modalDesc">الشرح...</p>
+        <button class="close-btn" onclick="closeModal()">Back</button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
